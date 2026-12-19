@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <meta name="description" content="Operational overview of service usage, reliability and latency." />
+    <title>Service Usage | Operations</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="Northstar operations home"><span class="brand-mark">N</span><span>northstar<span class="brand-sub">OPERATIONS</span></span></a>
+        <div class="nav-label">WORKSPACE</div>
+        <a class="nav-link active" href="/" aria-current="page"><span class="nav-icon">▦</span> Service usage</a>
+        <div class="sidebar-bottom"><span class="status-dot"></span>All systems operational<span class="version">ASSESSMENT DATA</span></div>
+      </aside>
+      <main class="main">
+        <header class="topbar"><span>Operations <span class="crumb">/</span> Service usage</span><span class="period" id="period">Loading period…</span></header>
+        <section class="page-heading"><div><div class="eyebrow">SERVICE HEALTH &amp; USAGE</div><h1>Service usage</h1><p class="subtitle">A clear view of demand, reliability, and response time across your services.</p></div>
+          <label class="filter-label" for="service-filter">SERVICE<span class="select-wrap"><select id="service-filter" aria-label="Filter by service"><option value="all">All services</option></select><span class="select-caret">⌄</span></span></label>
+        </section>
+        <div class="data-banner" id="data-banner" role="status" hidden></div>
+        <section class="metrics" aria-label="Operational metrics">
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">TOTAL REQUESTS</span><span class="metric-icon blue">↗</span></div><div class="metric-value" id="requests-value">—</div><div class="metric-note"><span class="metric-dot blue-dot"></span><span id="requests-note">Across selected period</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">ERROR RATE</span><span class="metric-icon amber">!</span></div><div class="metric-value" id="error-value">—</div><div class="metric-note"><span class="metric-dot amber-dot"></span><span>Weighted by request volume</span></div></article>
+          <article class="metric-card latency-card"><div class="metric-top"><span class="metric-label">LATENCY</span><span class="metric-icon violet">◷</span></div><div class="metric-value" id="latency-value">—</div><div class="metric-note"><span class="metric-dot violet-dot"></span><span>Request-weighted average of daily P95</span></div></article>
+        </section>
+        <section class="panel trend-panel"><div class="panel-heading"><div><h2>Daily service activity</h2><p>Requests and response time across the selected view</p></div><div class="legend"><span><i class="legend-bar"></i>Requests</span><span><i class="legend-line"></i><span id="chart-latency-label">Highest service-level daily P95</span></span></div></div><div class="chart" id="chart" role="img" aria-label="Daily requests and P95 latency chart"></div><div class="chart-axis"><span id="axis-start">—</span><span id="axis-end">—</span></div></section>
+        <section class="panel table-panel"><div class="panel-heading table-heading"><div><h2>Daily breakdown</h2><p id="table-caption">Daily usage and reliability</p></div><span class="row-count" id="row-count">—</span></div><div class="table-scroll"><table><thead><tr><th>DATE</th><th>REQUESTS</th><th>ERROR RATE</th><th id="table-latency-label">Highest service-level daily P95</th><th>DATA STATUS</th></tr></thead><tbody id="daily-rows"><tr><td colspan="5" class="loading">Loading service data…</td></tr></tbody></table></div></section>
+        <section class="quality" id="quality"></section>
+        <footer>Source: service-usage.json <span>Operational metrics exclude conflicting records and exact duplicate rows.</span></footer>
+      </main>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
