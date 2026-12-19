@@ -143,6 +143,6 @@ const server = createServer(async (req, res) => {
 });
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const port = Number(process.env.PORT) || 3000;
-  server.listen(port, () => console.log(`Service Usage Dashboard running at http://localhost:${port}`));
+  const port = process.env.PORT || 3000;
+  server.listen(port, '0.0.0.0', () => console.log(`Service Usage Dashboard running on 0.0.0.0:${port}`));
 }
