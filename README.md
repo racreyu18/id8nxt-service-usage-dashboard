@@ -50,6 +50,13 @@ The server validates record fields and numeric ranges when loading the JSON. Inv
 
 The chart and daily table show daily requests and the latency measure named for the selected view. A null P95 appears as unavailable; a missing service-day is shown as “No data.” A conflicting day is marked “Conflicting data” and its source rows appear in the expandable data quality notes. The dashboard calls out negative cost values and retains the source rows; cost is not included in dashboard metrics.
 
+## Design decisions
+
+- A lightweight Node.js API and static frontend are sufficient for this small dashboard: the API serves the fixed dataset and the browser handles the dashboard UI without a frontend framework or runtime dependencies.
+- No database is needed for a read-only dataset of 30 days and eight services. The API reads the JSON source directly on each request.
+- Data-quality issues are surfaced so operators can see missing, null, duplicate, or conflicting values instead of having the application silently guess corrections. Exact duplicates are counted once, while conflicting records are excluded from rollups and retained for inspection.
+- The latency KPI is labelled **Request-weighted average of daily P95** because it averages the supplied service/day P95 measurements weighted by request counts. It is not a true overall P95 percentile, which cannot be derived from these daily percentile summaries alone.
+
 ## Data quality identified in the supplied file
 
 The file has 241 rows, 30 dates (October 1–30, 2026), and eight services; the intended complete grid would contain 240 service-days. Identified issues:
